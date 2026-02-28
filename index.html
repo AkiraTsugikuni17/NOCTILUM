@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noctilum</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./src/img/NOCTILUM.png">
+
+    <link rel="stylesheet" href="./src/css/style.css">
+</head>
+
+<body>
+
+<!-- Overlay de Entrada -->
+<div id="overlay">
+    <div class="moon-container">
+        <div class="moon" id="moon"></div>
+        <p class="enter-text">Toque a Lua</p>
+    </div>
+</div>
+
+<!-- Fundo Estrelado -->
+<div class="stars"></div>
+
+<main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <h1>NOCTILUM</h1>
+        <p>Onde histórias nascem da escuridão.</p>
+        <a id="#cronista" class="btn">Explorar</a>
+    </section>
+
+    <!-- A CRONISTA -->
+    <section class="section" id="cronista">
+        <div class="content">
+            <h2>A Cronista</h2>
+            <p>
+                Fragmentos de Noctilum espalhados em páginas.
+                Cada livro é uma travessia diferente pela escuridão.
+            </p>
+
+            <div class="books-grid">
+
+                <!-- Livro 1 -->
+                <div class="book-card">
+                    <img src="./src/img//luz no vale.png" alt="Capa do livro Luz no Vale">
+                    <h3>Luz no Vale</h3>
+                    <a href="https://loja.uiclap.com/titulo/ua109041"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn">
+                        Adquirir
+                    </a>
+                </div>
+
+                <!-- Livro 2 -->
+                <div class="book-card">
+                    <img src="./src/img//livro2.jpg" alt="Próximo livro em breve">
+                    <h3>Em Breve</h3>
+                    <button class="btn" disabled>
+                        Em preparação
+                    </button>
+                </div>
+
+                <!-- Livro 3 -->
+                <div class="book-card">
+                    <img src="./src/img//livro3.jpg" alt="Próximo livro em breve">
+                    <h3>Em Breve</h3>
+                    <button class="btn" disabled>
+                        Em preparação
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- O VIAJANTE -->
+    <section id="viajante" class="section dark">
+        <div class="content">
+            <h2>O Viajante</h2>
+
+            <div class="games-grid">
+
+                <div class="game-card">
+                    <img src="./src/img//miles.jpg" alt="Spider-Man Miles Morales">
+
+                    <h3>Spider-Man: Miles Morales</h3>
+                    <p>
+                        Aprendendo a balançar entre prédios…
+                        às vezes literalmente.
+                    </p>
+
+                    <a href="https://www.youtube.com/playlist?list=PL0VGbyKR-UmjByB0aIsoYYiJMsTjedS7Z"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn">
+                        Assistir Série
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FRAGMENTOS -->
+    <section class="section" id="fragmentos">
+        <div class="content">
+            <h2>Fragmentos</h2>
+            <div class="grid">
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section dark">
+        <div class="content">
+            <h2>Sobre Noctilum</h2>
+            <p>
+                Noctilum é um universo em expansão.
+                Um espaço onde arte, narrativa e imaginação coexistem.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Noctilum — Todos os direitos reservados.</p>
+</footer>
+
+<script>
+window.addEventListener("load", () => {
+    if (window.location.hash) {
+        history.replaceState(null, null, " ");
+        window.scrollTo(0, 0);
+    }
+});
+
+const moon = document.getElementById("moon");
+const overlay = document.getElementById("overlay");
+
+moon.addEventListener("click", () => {
+    overlay.style.opacity = "0";
+
+    setTimeout(() => {
+        overlay.style.display = "none";
+        overlay.style.pointerEvents = "none";
+        moon.classList.add("shrink");
+        document.body.appendChild(moon);
+    }, 1500);
+});
+
+document.addEventListener("mousemove", (e) => {
+    const x = (window.innerWidth / 2 - e.pageX) / 30;
+    const y = (window.innerHeight / 2 - e.pageY) / 30;
+    moon.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+</script>
+
+</body>
+</html>
